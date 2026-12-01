@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BLOCK BATTLE</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="arena">
+    <header class="top"><div><span class="brand-mark">▦</span><strong>BLOCK <em>BATTLE</em></strong><small>LOCAL ARCADE / PROTOTYPE</small></div><div class="round">ROUND <b>01</b></div></header>
+    <section class="scoreboard" aria-label="對戰狀態"><div class="player-name"><span class="avatar">P1</span><div><small>PLAYER</small><strong id="player-name">玩家</strong></div></div><div class="clock"><span>TIME LEFT</span><strong id="timer">2:00</strong></div><div class="player-name opponent"><div><small>CPU OPPONENT</small><strong>電腦</strong></div><span class="avatar cpu">CPU</span></div></section>
+    <aside class="companion" id="companion" aria-label="你的對戰夥伴"><div class="companion-glow"></div><button id="companion-handle" class="companion-handle" aria-label="拖曳寵物，方向鍵微調位置"><img id="companion-image" src="public/characters/companion/companion-idle.png" alt="對戰夥伴" draggable="false"></button><div class="companion-caption" id="companion-caption" aria-live="polite">準備好了嗎？</div><button id="reset-companion" class="reset-companion">重設位置</button></aside>
+    <section class="battle" aria-label="遊戲區">
+      <div class="side left-side"><div class="mini hold-box" id="p-hold-box"><span>HOLD</span><i class="hold-ready" aria-hidden="true">✓</i><canvas id="hold" width="100" height="72" aria-label="保留方塊"></canvas></div><div class="stat"><span>KO</span><b id="p-ko">0</b></div><div class="stat"><span>LINES SENT</span><b id="p-lines">0</b></div><div class="stat"><span>COMBO</span><b id="p-combo">—</b></div></div>
+      <div class="board-wrap player-board"><div class="board-label"><span>PLAYER 01</span><span id="p-incoming">待接收 0</span></div><canvas id="player" width="300" height="600" tabindex="0" aria-label="玩家棋盤"></canvas><div class="incoming-track" aria-hidden="true"><div id="p-meter"></div></div><div class="board-foot">YOUR BOARD <span>● LIVE</span></div></div>
+      <div class="side next-side"><div class="mini"><span>NEXT</span><canvas id="next" width="100" height="350" aria-label="玩家接下來五個方塊"></canvas></div></div>
+      <div class="versus"><span>VS</span><div class="versus-line"></div><p id="message">準備好了嗎？</p></div>
+      <div class="side cpu-side"><div class="mini hold-box" id="a-hold-box"><span>HOLD</span><i class="hold-ready" aria-hidden="true">✓</i><canvas id="ai-hold" width="100" height="72" aria-label="電腦保留方塊"></canvas></div><div class="stat"><span>KO</span><b id="a-ko">0</b></div><div class="stat"><span>LINES SENT</span><b id="a-lines">0</b></div></div>
+      <div class="board-wrap enemy-board"><div class="board-label"><span>CPU</span><span id="a-incoming">待接收 0</span></div><canvas id="ai" width="300" height="600" aria-label="電腦棋盤"></canvas><div class="incoming-track" aria-hidden="true"><div id="a-meter"></div></div><div class="board-foot">OPPONENT <span>● CPU</span></div></div>
+      <div class="side right-side"><div class="mini"><span>NEXT</span><canvas id="ai-next" width="100" height="350" aria-label="電腦接下來五個方塊"></canvas></div></div>
+      <div id="countdown" class="countdown" aria-live="polite" hidden></div>
+    </section>
+    <section class="bottom"><div class="controls"><strong>操作方式</strong><span><kbd>←</kbd><kbd>→</kbd> 移動</span><span><kbd>↑</kbd> 旋轉</span><span><kbd>↓</kbd> 加速</span><span><kbd>SPACE</kbd> 直落</span><span><kbd>C</kbd> Hold</span><span><kbd>Esc</kbd>／<kbd>P</kbd> 暫停</span></div><button id="pause" disabled>暫停對戰</button></section>
+    <p class="rules">消除兩行以上、連續消行或 T-Spin 可送出攻擊；待接收的炸彈行會在下一次方塊落定後推高棋盤，推至頂端即記錄對手 1 KO。將方塊落在炸彈上可清除炸彈行；時間到依 KO、送出行數與堆疊高度判定。</p>
+    <div class="overlay board-menu" id="overlay"><h1 id="overlay-title">準備對戰</h1><p id="overlay-text">兩分鐘，挑戰你的極限。</p><label class="name-field" for="name-input">玩家名稱<input id="name-input" maxlength="16" value="玩家" autocomplete="off"></label><div class="lobby-actions"><button id="overlay-start" class="play-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 21 12 7 20Z"/></svg>開始對戰</button><button id="open-skins" class="shop-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg>造型商店<span id="current-skin-label">果凍</span></button></div><small>BATTLE 2P · 本機對戰</small></div>
+    <section class="pause-menu board-menu" id="pause-menu" hidden aria-labelledby="pause-title"><h2 id="pause-title">對戰暫停</h2><p>準備好了，再繼續。</p><button id="resume">繼續對戰</button><button id="return-home" class="home-button">返回主畫面</button><small>返回主畫面會結束目前這局。</small></section>
+    <dialog id="skin-dialog" aria-labelledby="skin-title"><form method="dialog"><header class="skin-header"><div><h2 id="skin-title">造型商店</h2><p>為下一場對戰，換上你的風格。</p></div><button class="close-skins" aria-label="關閉造型選單">×</button></header><nav class="skin-tabs" aria-label="造型分類"><button type="button" data-category="all" aria-pressed="true">全部造型</button><button type="button" data-category="basic" aria-pressed="false">經典系列</button><button type="button" data-category="playful" aria-pressed="false">趣味系列</button></nav><div class="shop-body"><section class="shop-preview"><h3 id="preview-name">果凍</h3><canvas id="skin-preview" width="240" height="360" aria-label="造型棋盤預覽，示意排列"></canvas><p id="preview-description"></p><strong>目前使用的造型</strong></section><section><div class="skin-grid" id="skin-grid"></div><p class="skin-note" id="skin-note" aria-live="polite">所有款式皆可直接試用，選擇會保存在這個瀏覽器。</p></section></div><footer class="shop-footer"><span>造型僅改變外觀，不影響遊戲能力。</span><button>完成選擇</button></footer></form></dialog>
+  </main><script src="game.js"></script>
+</body></html>
